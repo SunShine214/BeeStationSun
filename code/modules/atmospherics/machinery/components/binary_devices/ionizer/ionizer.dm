@@ -10,20 +10,25 @@
 	var/ion_agent_gas
 	var/efficiency
 
-	var/active = FALSE
+	var/active = TRUE
 	var/part_multiplier = 1
 
 	/// Ratio of ionizer gas to reaction gas. 1 is equal to no reaction gas, 0.25 is 75% reaction gas.
 	var/reactor_ionizer_ratio = 0.1
-	var/input_rate = 50
-	var/output_rate = 50
+	var/input_rate = 200
+	var/output_rate = 100
 	var/datum/gas_mixture/internal
 
 /obj/machinery/atmospherics/components/binary/ionizer/Initialize(mapload)
 	. = ..()
-	internal = new()
+	internal = new(75)
 	if(!switch_mix(/datum/gas/nitrogen, /datum/gas/plasma))
 		stack_trace("Ionizer Initialize mix invalid! This needs fixing.")
+
+/obj/machinery/atmospherics/components/binary/ionizer/Destroy()
+	internal = null
+	return ..() // TODO - code style choice, all . = ..() for `Destroy` to return ..()
+
 
 /obj/machinery/atmospherics/components/binary/ionizer/RefreshParts()
 	. = ..()
@@ -57,7 +62,7 @@
 	var/reaction_amount = internal.moles[reaction_gas]
 	var/ion_agent_amount = internal.moles[ion_agent_gas]
 
-	var/converted_portion = clamp(efficiency ** 2 / internal.volume, 0, 1) // TODO - make this depend on reactor_ionizer_ratio as well (less ionizer is less efficienct??)
+	var/converted_portion = clamp((efficiency ** 2 / internal.volume) * part_multiplier, 0, 1) // TODO - make this depend on reactor_ionizer_ratio as well (less ionizer is less efficienct??)
 	var/total_converted = (reaction_amount + ion_agent_amount) * converted_portion
 	var/ion_agent_converted = min(reaction_amount * converted_portion * reactor_ionizer_ratio, ion_agent_amount * converted_portion)
 
@@ -82,10 +87,11 @@
 
 	var/datum/gas/reaction_gas_path = reaction_gas // TODO - There HAS to be a better solution then typepath var reading.
 	data["reaction_gas"] = ispath(reaction_gas_path, /datum/gas/) ? reaction_gas_path::name : null
-	var/datum/gas/ion_gas_path = reaction_gas
+	var/datum/gas/ion_gas_path = ion_agent_gas
 	data["ion_agent_gas"] = ispath(ion_gas_path, /datum/gas/) ? ion_gas_path::name : null
 	data["efficiency"] = efficiency
 	data["ratio"] = reactor_ionizer_ratio
+	data["active"] = active
 
 	return data
 
@@ -97,15 +103,31 @@
 		var/datum/ionizer_gas/ionizer_gas = gas_type
 		if(!length(ionizer_gas.ionizers))
 			continue
-		var/datum/gas/reaction_gas_path = ionizer_gas.gas_path // TODO - shorten if possible
 		var/list/to_append = list()
-		to_append["gas"] = reaction_gas_path::name
+		to_append["gas"] = ionizer_gas.gas_name
 		to_append["ion_agents"] = list()
 		for(var/datum/gas/ion_gas as anything in ionizer_gas.ionizers)
 			to_append["ion_agents"] += ion_gas::name
 		data["ionizer_gases"] += list(to_append)
 
 	return data
+
+/obj/machinery/atmospherics/components/binary/ionizer/ui_act(action, list/params, datum/tgui/ui)
+	. = ..()
+	if(.)
+		return
+	switch(action)
+		if("switch_mix")
+			var/reactor = params["reactor"]
+			var/ion_agent = params["ion_agent"]
+			if(switch_mix(gas_name2path(reactor), gas_name2path(ion_agent)))
+				return
+			balloon_alert(ui.user, "invalid mix!")
+		if("change_ratio")
+			var/new_ratio = text2num(params["ratio"])
+			if(!new_ratio)
+				return
+			reactor_ionizer_ratio = clamp(new_ratio, 0.1, 0.9)
 
 /obj/machinery/atmospherics/components/binary/ionizer/proc/switch_mix(reactor, ion_agent)
 	if(!is_possible_mix(reactor, ion_agent))
@@ -116,6 +138,8 @@
 	return TRUE
 
 /obj/machinery/atmospherics/components/binary/ionizer/proc/is_possible_mix(reactor, ion_agent)
+	if(!ispath(reactor) || !ispath(ion_agent)) // TODO - clean this?
+		return FALSE
 	var/datum/ionizer_gas/reactor_behavior = GLOB.ionizer_gases[reactor]
 	if(!reactor_behavior && !reactor_behavior.ionizers)
 		return FALSE

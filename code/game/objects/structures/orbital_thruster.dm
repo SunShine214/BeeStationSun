@@ -18,7 +18,7 @@
 	var/obj/structure/orbital_thruster_nozzle/nozzle
 
 	/// What ratio of power does this thruster consume from the power grid?
-	var/power_ratio = 0.01
+	var/power_ratio = 0.05
 	/// How much power, in watts, was drawn last process()
 	var/last_power = 0
 	/// How many liters/second are injected into the accelerator
@@ -37,8 +37,8 @@
 
 /obj/machinery/atmospherics/components/unary/orbital_thruster/Destroy()
 	UnregisterSignal(nozzle, COMSIG_QDELETING)
-	QDEL_NULL(thruster) // TODO - set to null for normal gc?
 	QDEL_NULL(power_link)
+	thruster = null
 	if(!QDELETED(nozzle))
 		QDEL_NULL(nozzle)
 	. = ..()

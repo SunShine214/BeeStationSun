@@ -38,6 +38,15 @@
 			return path
 	return ""
 
+/proc/gas_name2path(name)
+	var/list/meta_gas_name = GLOB.meta_gas_info[META_GAS_NAME]
+	if(name in meta_gas_name)
+		return name
+	for(var/path, meta_name in meta_gas_name)
+		if(meta_name == name)
+			return path
+	return ""
+
 /*||||||||||||||/----------\||||||||||||||*\
 ||||||||||||||||[GAS DATUMS]||||||||||||||||
 ||||||||||||||||\__________/||||||||||||||||

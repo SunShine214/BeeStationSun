@@ -9,10 +9,19 @@
 	abstract_type = /datum/ionizer_gas
 	/// Path of the [/datum/gas] involved with this interaction.
 	var/gas_path
+	/// Name of the gas, from the gas_path
+	var/gas_name
 	/// List of ionizer gases (if this gas is functioning as a reaction gas) Null if it cannot be a reaction gas.
 	var/list/ionizers
 	/// Efficiency of this gas. (affects ionizer speed and power requirement) >1 for better speed ect
 	var/efficiency = 1
+
+/datum/ionizer_gas/New()
+	. = ..()
+	if(!gas_path)
+		CRASH("Ionizer Gas initialized without a gas_path. Review your templates please!")
+	var/datum/gas/gas = gas_path
+	gas_name = gas::name
 
 /datum/ionizer_gas/nitrogen
 	gas_path = /datum/gas/nitrogen

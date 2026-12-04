@@ -822,6 +822,12 @@
 /obj/structure/fans/tiny,
 /turf/open/floor/iron,
 /area/station/cargo/storage)
+"fG" = (
+/obj/machinery/atmospherics/pipe/bridge_pipe/general/visible{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/station/hallway/secondary/exit/departure_lounge)
 "fM" = (
 /obj/structure/sign/directions/supply{
 	dir = 4;
@@ -857,6 +863,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
 	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
 "ga" = (
@@ -866,6 +873,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
 	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
 "gc" = (
@@ -1048,6 +1056,13 @@
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/station/medical/chemistry)
+"jq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
+/obj/machinery/computer/atmos_control/nitrogen_tank{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/station/hallway/secondary/exit/departure_lounge)
 "jE" = (
 /obj/structure/lattice/catwalk,
 /turf/open/space,
@@ -1068,10 +1083,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/command/bridge)
-"jL" = (
-/obj/machinery/atmospherics/miner/ionic,
-/turf/open/floor/engine/airless,
-/area/station/engineering/atmos)
 "jO" = (
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted{
 	dir = 1
@@ -1447,6 +1458,10 @@
 	},
 /turf/open/floor/iron,
 /area/station/medical/chemistry)
+"rH" = (
+/obj/machinery/air_sensor/plasma_tank,
+/turf/open/floor/engine/airless,
+/area/station/engineering/atmos)
 "rJ" = (
 /obj/structure/table,
 /obj/item/rcd_ammo/large,
@@ -1507,6 +1522,12 @@
 	},
 /turf/open/floor/iron,
 /area/station/science)
+"tl" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored/nitrogen_output{
+	dir = 8
+	},
+/turf/open/floor/engine/airless,
+/area/station/engineering/atmos)
 "tn" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
@@ -1537,7 +1558,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
 /obj/structure/cable/yellow,
-/turf/open/floor/plating,
+/turf/open/floor/catwalk_floor/iron_dark,
 /area/station/maintenance/aft)
 "tS" = (
 /obj/item/card/id/departmental_budget/car,
@@ -1580,6 +1601,10 @@
 /obj/structure/chem_thruster_nozzle,
 /turf/open/floor/plating,
 /area/station/hallway/secondary/exit/departure_lounge)
+"ux" = (
+/obj/machinery/air_sensor/nitrogen_tank,
+/turf/open/floor/engine/airless,
+/area/station/engineering/atmos)
 "uB" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -1613,6 +1638,10 @@
 "vm" = (
 /turf/closed/wall/r_wall,
 /area/station/maintenance/aft)
+"vr" = (
+/obj/machinery/atmospherics/miner/nitrogen,
+/turf/open/floor/engine/airless,
+/area/station/engineering/atmos)
 "vt" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/stripes/corner,
@@ -1664,6 +1693,11 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/engineering/gravity_generator)
+"we" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
+/turf/open/floor/plating/airless,
+/area/station/hallway/secondary/exit/departure_lounge)
 "wl" = (
 /obj/machinery/door/airlock{
 	name = "Engineering"
@@ -1994,6 +2028,7 @@
 /turf/open/floor/iron,
 /area/station/medical/chemistry)
 "Cm" = (
+/obj/machinery/atmospherics/miner/plasma,
 /turf/open/floor/engine/airless,
 /area/station/engineering/atmos)
 "Co" = (
@@ -2019,7 +2054,8 @@
 /area/station/command/bridge)
 "Cu" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
-/turf/closed/wall/r_wall,
+/obj/effect/spawner/structure/window/reinforced,
+/turf/open/floor/plating/airless,
 /area/station/hallway/secondary/exit/departure_lounge)
 "CH" = (
 /obj/effect/turf_decal/stripes/line{
@@ -2222,12 +2258,6 @@
 /obj/structure/fans/tiny/invisible,
 /turf/open/floor/iron,
 /area/station/construction)
-"Ge" = (
-/obj/machinery/computer/atmos_control/ionic_fuel{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/station/hallway/secondary/exit/departure_lounge)
 "Gn" = (
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 1
@@ -2241,6 +2271,13 @@
 /obj/structure/fans/tiny/invisible,
 /turf/open/floor/iron,
 /area/station/construction)
+"GF" = (
+/obj/machinery/atmospherics/components/trinary/filter/on{
+	dir = 8;
+	filter_type = list(/datum/gas/plasma, /datum/gas/nitrogen)
+	},
+/turf/open/floor/iron,
+/area/station/hallway/secondary/exit/departure_lounge)
 "GN" = (
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted{
 	dir = 4
@@ -2489,10 +2526,6 @@
 /obj/machinery/airalarm/directional/north,
 /turf/open/floor/iron,
 /area/station/engineering/main)
-"Lo" = (
-/obj/machinery/air_sensor/ionic_fuel_tank,
-/turf/open/floor/engine/airless,
-/area/station/engineering/atmos)
 "Lx" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -2608,6 +2641,15 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/commons/storage/primary)
+"Og" = (
+/obj/machinery/computer/atmos_control/plasma_tank{
+	dir = 8
+	},
+/obj/machinery/atmospherics/components/trinary/mixer/on{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/station/hallway/secondary/exit/departure_lounge)
 "Ox" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -2636,10 +2678,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/science)
-"Pq" = (
-/obj/effect/spawner/structure/window/reinforced,
-/turf/open/floor/plating/airless,
-/area/station/hallway/secondary/exit/departure_lounge)
 "Px" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/light{
@@ -2659,6 +2697,12 @@
 /obj/structure/fans/tiny/invisible,
 /turf/open/space/basic,
 /area/misc/space)
+"PR" = (
+/obj/machinery/atmospherics/components/binary/ionizer{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/station/hallway/secondary/exit/departure_lounge)
 "PW" = (
 /obj/machinery/rnd/production/protolathe/department,
 /obj/effect/turf_decal/tile/purple/anticorner/contrasted{
@@ -2735,7 +2779,7 @@
 /turf/open/floor/iron,
 /area/station/medical/chemistry)
 "SP" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored/ionic_fuel_output{
+/obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored/plasma_output{
 	dir = 8
 	},
 /turf/open/floor/engine/airless,
@@ -8123,8 +8167,8 @@ dJ
 dO
 cS
 gz
-fO
 nt
+GF
 gf
 aa
 aa
@@ -8216,7 +8260,7 @@ lO
 cS
 TZ
 fZ
-nt
+fG
 ga
 aa
 aa
@@ -8307,8 +8351,8 @@ dJ
 ea
 cS
 oa
-fO
 nt
+PR
 gk
 aa
 aa
@@ -8858,9 +8902,9 @@ dl
 dx
 dE
 cS
-fO
-Ge
+jq
 nt
+Og
 gf
 aa
 aa
@@ -8950,8 +8994,8 @@ cS
 cS
 cS
 cS
+we
 ga
-Pq
 Cu
 ga
 aa
@@ -9042,8 +9086,8 @@ tS
 eu
 eu
 et
-Cm
-Lo
+tl
+ah
 SP
 ah
 aa
@@ -9134,8 +9178,8 @@ fo
 eu
 eu
 et
-Cm
-jL
+vr
+ah
 Cm
 ah
 aa
@@ -9226,9 +9270,9 @@ fm
 fm
 ev
 et
-Cm
-Cm
-Cm
+ux
+ah
+rH
 ah
 aa
 aa

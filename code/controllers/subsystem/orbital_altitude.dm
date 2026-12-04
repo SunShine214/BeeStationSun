@@ -1,5 +1,4 @@
 // TODO - todo list
-// Fix blackness overlayer - DONE (diagonal walls are weird though...?)
 // Hull crucible
 //	TGUI
 //	Sprite

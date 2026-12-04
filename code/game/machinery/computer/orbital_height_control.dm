@@ -64,7 +64,7 @@
 		if("gain")
 			var/gain = text2num(params["gain"])
 			if(isnull(gain))
-				return FALSE
+				return FALSE // TODO - return . ?
 			SSorbital_altitude.keeping_gain = gain
 		if("integral")
 			var/integral = text2num(params["integral"])
@@ -83,7 +83,6 @@
 		if("decrease_thrust")
 			SSorbital_altitude.adjust_all_throttle(-0.2)
 		if("toggle_orbit_keeping")
-			// Toggle altitude hold system on/off
 			SSorbital_altitude.orbit_keeping = !SSorbital_altitude.orbit_keeping
 		if("adjust_angle")
 			var/angle = text2num(params["angle"])
